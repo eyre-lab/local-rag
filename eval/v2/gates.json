@@ -1,0 +1,12 @@
+{
+  "_protocol": "Declared before v2 execution. Unreviewed semantic unsupported_answers remain null and fail their required gate. Small/incomplete runs fail sample-size/review gates. Automatic rubric scores never imply human correctness.",
+  "n": {"min": 20},
+  "recall_at_k": {"min": 0.8},
+  "status_accuracy": {"min": 0.8},
+  "citation_validity": {"min": 1.0},
+  "unsupported_answers": {"max": 0},
+  "semantic_review_completion": {"min": 1.0},
+  "answers_without_citations": {"max": 0},
+  "false_refusal_rate": {"max": 0.25},
+  "p95_seconds": {"max": 60}
+}

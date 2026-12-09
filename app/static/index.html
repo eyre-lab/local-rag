@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="在本地文档中寻找答案，查看可核对的原文、章节与页码。">
+  <title>知文 · 本地文档问答</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">跳到问题输入框</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="文档库">
+      <a class="brand" href="/" aria-label="知文首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h6.5v13H5zM13.5 5.5H20v13h-6.5z" stroke="currentColor" stroke-width="1.5"/><path d="m8 8 0 8m8.5-8v8" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span>知文<span class="brand-subtitle">本地文档问答</span></span>
+      </a>
+      <div class="library-heading"><h2>文档库</h2><span id="document-count" class="count">—</span></div>
+      <label class="search-box" for="document-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="document-search" type="search" placeholder="搜索标题或文件名" autocomplete="off">
+      </label>
+      <button class="all-documents selected" id="all-documents" type="button" aria-pressed="true">
+        <span class="document-symbol" aria-hidden="true">▤</span><span>全部文档<span class="small muted">跨文档查找内容</span></span><span class="selected-mark" aria-hidden="true">✓</span>
+      </button>
+      <p class="list-label" id="list-label">选择一份文档，回答更聚焦</p>
+      <div id="document-list" class="document-list" aria-label="可选择的文档"><p class="list-empty">正在读取本地文档列表…</p></div>
+      <div class="library-footer">
+        <p id="library-hint" class="small muted">正在确认文档库类型…</p>
+        <button id="refresh-documents" class="button secondary full-width" type="button" disabled><span aria-hidden="true">↻</span> 刷新列表</button>
+        <div class="local-note"><span class="status-dot" aria-hidden="true"></span>本机运行 · 无云端模型调用</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="header-copy"><span class="eyebrow">文档对话</span><h1 id="scope-title">全部文档</h1></div>
+        <div class="topbar-actions">
+          <span id="connection-status" class="connection" role="status"><span class="status-dot" aria-hidden="true"></span><span id="connection-label">正在连接</span></span>
+          <button id="open-tutorial" class="button ghost" type="button"><span aria-hidden="true">?</span> 使用教程</button>
+          <button id="new-chat" class="button secondary" type="button">＋ 新对话</button>
+        </div>
+      </header>
+      <div class="scope-strip"><span class="scope-label">当前范围</span><span id="scope-description">全部文档。建议先在左侧选择一份文档。</span></div>
+      <div id="alert" class="alert" role="alert" hidden><p id="alert-text"></p><button id="reconnect" class="text-button" type="button">重新连接</button></div>
+
+      <section id="chat-scroll" class="chat-scroll" aria-label="问答区域" tabindex="0">
+        <div id="welcome" class="welcome">
+          <span class="welcome-icon" aria-hidden="true">文</span>
+          <p class="eyebrow">让答案有据可查</p>
+          <h2>从你的文档，找到答案。</h2>
+          <p class="welcome-description">问一段内容、一个参数，或追问它出自哪一章节。<br>有证据的回答可以展开原文，核对出处。</p>
+          <ol class="quick-steps" aria-label="三步开始">
+            <li><span>1</span><div><strong>选择文档</strong><p>左侧点选论文或 PDF</p></div></li>
+            <li><span>2</span><div><strong>提出具体问题</strong><p>一次聚焦一个主题</p></div></li>
+            <li><span>3</span><div><strong>核对原文证据</strong><p>继续追问章节或页码</p></div></li>
+          </ol>
+          <div class="example-heading"><span>试试这样问</span><button id="welcome-tutorial" class="text-button" type="button">查看完整教程 <span aria-hidden="true">↗</span></button></div>
+          <div class="example-grid" id="examples">
+            <button type="button" class="example" data-example="specific"><span class="example-category">内容查询</span><strong>这里是否提到了超时配置？</strong><span>把“超时配置”换成你关心的主题 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="example" data-example="source"><span class="example-category">连续追问</span><strong>对应原文在哪一章节？</strong><span>先问内容，再追问它的出处 <span aria-hidden="true">↗</span></span></button>
+          </div>
+          <p class="welcome-footnote" id="welcome-note">文档内容留在本机处理。首次提问可能需要准备索引和加载模型。</p>
+        </div>
+        <div id="messages" class="messages" role="log" aria-label="会话消息" aria-live="polite" aria-relevant="additions"></div>
+        <div id="thinking" class="thinking" role="status" hidden><span class="spinner" aria-hidden="true"></span><div><strong id="thinking-title">正在准备问答…</strong><p id="thinking-detail">首次提问可能需要加载索引和本地模型，请稍候。</p></div></div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="followup-actions" id="followup-actions" hidden><span>继续追问</span><button type="button" data-followup="对应原文在哪一章节？">在哪一章节？</button><button type="button" data-followup="对应原文在第几页？" id="page-followup">在第几页？</button></div>
+        <form id="question-form" class="composer">
+          <label class="sr-only" for="question">输入你的问题</label>
+          <textarea id="question" name="question" maxlength="4000" rows="2" placeholder="输入你想从文档中了解的内容…" required></textarea>
+          <div class="composer-bottom"><span class="input-hint" id="input-hint">Enter 发送 · Shift + Enter 换行</span><button id="send" class="button primary" type="submit" disabled>发送 <span aria-hidden="true">↑</span></button></div>
+        </form>
+        <p class="disclaimer">回答依据当前文档证据生成，可能遗漏或理解有误，请核对原文。</p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="tutorial" aria-labelledby="tutorial-title">
+    <div class="tutorial-header"><div><p class="eyebrow">使用指南</p><h2 id="tutorial-title">把文档变成可追问的知识库</h2></div><button id="close-tutorial" class="icon-button" type="button" aria-label="关闭使用教程">×</button></div>
+    <div class="tutorial-body">
+      <p class="tutorial-intro">第一次使用？按下面的步骤操作即可。遇到“证据不足”时，缩小范围、补充关键词或补充文档，再重新提问。</p>
+      <ol class="tutorial-steps">
+        <li><span>01</span><div><h3>先确认文档库，再选定范围</h3><p id="tutorial-library">文档库类型正在读取。左侧选择一份文档，或用“全部文档”跨文档检索；在大论文库中，先选论文通常更容易找到准确证据。</p><p>搜索框支持标题、文件名和文档 ID。切换文档或点击“新对话”会清空当前页面的对话，开始新的上下文。</p></div></li>
+        <li><span>02</span><div><h3>问具体的问题</h3><p>尽量带上主题、参数或版本，例如“连接超时的默认值是多少？”“模型迁移到了哪些语言？”；泛问整篇总结时，检索到的片段可能不足以覆盖全文。</p><p id="tutorial-language">英文论文建议先使用英文原题，跨语言检索可能降低召回。可以在得到答案后用中文追问出处。</p></div></li>
+        <li><span>03</span><div><h3>展开证据，连续追问出处</h3><p>回答下方展开“原文证据”，查看文档名、章节、行号，以及有记录时的 PDF 物理页码。继续输入“对应原文在哪一章节？”或“在第几页？”，系统会回查上一条有效引用。</p><p>纯来源追问复用并重新校验已有证据；换一个主题会重新检索。没有上一条可用引用时，系统会请你先提出内容问题。</p></div></li>
+        <li><span>04</span><div><h3>导入自己的 PDF</h3><p>在 PDF 模式启动服务后，把 PDF 放入配置的输入文件夹 <code id="input-directory">inbox</code>，点击“导入 PDF”。系统检查格式、提取文字、保存页码位置，再分块和建立向量索引；新增内容较多时需要等待。</p><p id="tutorial-mode-switch">论文库和个人 PDF 使用独立入口与索引，不会自动混合。在当前论文库页面放入 PDF 不会自动导入；请使用项目 README 中的 PDF 模式启动命令。</p></div></li>
+      </ol>
+      <div class="tutorial-limit"><h3>章节、行号与页码有什么区别？</h3><p><strong>QASPER 论文库：</strong>使用结构化正文，提供章节和 Markdown 原文行号，没有原始 PDF 页码。</p><p><strong>自己的 PDF：</strong>提供 PDF 物理页码（从 1 开始），与纸面印刷页码可能不同。章节若来自字体规则识别会标明；未识别时不猜测。扫描图片 PDF 当前不自动 OCR，需要先转成带文本层的 PDF。</p></div>
+      <h3 class="faq-title">看到这些提示时，怎么处理？</h3>
+      <dl class="faq"><dt>证据不足</dt><dd>当前片段不足以支持答案，并不证明文档绝对没有该内容。选择具体文档、改用原文关键词，或补充文档后重新提问。</dd><dt>需要补充信息</dt><dd>说明具体文档、版本或先问一个内容问题，再追问章节和页码。</dd><dt>服务暂不可用</dt><dd>查看启动终端，确认 Ollama 和模型正常、索引目录可读写。修复后可点击“重试”；这与文档无答案是不同情况。</dd><dt>页面刷新后对话不见了</dt><dd>页面不保存会话历史，刷新会开启新对话；服务可能在本机保存会话和运行日志。不会调用云端模型。</dd></dl>
+      <div class="tutorial-links"><a href="/docs" target="_blank" rel="noopener">开发者接口文档 <span aria-hidden="true">↗</span></a><span>所有问答请求发送到当前本地服务</span></div>
+    </div>
+    <div class="tutorial-footer"><span>先选择文档，从一个具体问题开始。</span><button id="tutorial-done" class="button primary" type="button">开始使用</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md CONTRIBUTING.md
+include PUBLICATION.md PUBLICATION.json
+include config.json config.qasper.json config.qasper-eval.json
+include requirements.in requirements.lock.txt .env.example .gitignore .dockerignore
+include Dockerfile compose.yaml *.cmd
+include scripts/*.py scripts/*.ps1
+include docs/*.md
+include corpus/*.json corpus/*.md
+include examples/*.md examples/pdf/*.pdf
+include eval/PUBLIC_RESULTS.json eval/v2/gates.json eval/v2/*.md
+include eval/v2/verification/*.md
+include eval/release/gates.json eval/release/*.md
+include vendor/*.md vendor/*.json vendor/*.ipynb vendor/*LICENSE vendor/*.py
+include app/static/*.html app/static/*.css app/static/*.js
+prune eval/release/runs
+prune eval/v2/runs
+prune .runtime
+prune .venv
+prune inbox
+prune library
+prune data
+prune datasets
+prune runs
+prune tmp
+prune dist
+prune build
+global-exclude *.pyc *.log *.pid *.db *.sqlite *.sqlite3 *.pem *.key *.p12 *.pfx
+recursive-exclude * __pycache__ *.pyc

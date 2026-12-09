@@ -108,6 +108,7 @@ ollama pull bge-m3:567m-fp16
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m evaluation.build_dataset
 .\.venv\Scripts\python.exe -m evaluation.dataset --validate eval/v2/dataset.json
 .\.venv\Scripts\python.exe -m app.cli fixture recovery
 ```
@@ -122,7 +123,7 @@ ollama pull bge-m3:567m-fp16
 
 本项目自有代码以 [MIT](LICENSE) 授权；上游代码、依赖、模型及数据各遵循其许可。**PDF 解析依赖 PyMuPDF/MuPDF，采用 AGPL 或 Artifex 商业许可；自有代码的 MIT 声明不能替代这些条款。** 本仓库不捆绑依赖二进制或模型，使用、组合分发与部署时仍需遵守上游适用条件，见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
-QASPER 派生评测标签与摘录的来源、CC BY 4.0 归属和变更说明见[数据归属](eval/release/ATTRIBUTION.md)。完整论文正文、个人 PDF、模型、数据库和私人问答日志均不进入公开源码。
+QASPER 数据来源、CC BY 4.0 归属和本机数据准备说明见[数据归属](eval/release/ATTRIBUTION.md)。逐题问题、答案、引用正文、完整论文、个人 PDF、模型、数据库和运行日志均不进入公开源码；仅提供代码、合成演示与汇总数值。
 
 ## 项目导航
 
@@ -130,8 +131,10 @@ QASPER 派生评测标签与摘录的来源、CC BY 4.0 归属和变更说明见
 | --- | --- |
 | [app/](app/) | 入库、检索、LangGraph、会话、FastAPI 和网页 |
 | [corpus/](corpus/)、[examples/pdf/](examples/pdf/) | 自编双版本样例及合成 PDF |
-| [evaluation/](evaluation/)、[eval/](eval/) | 指标、校验器、公开标签、冻结数值和来源摘要 |
+| [evaluation/](evaluation/)、[eval/](eval/) | 指标、校验器、题集构造代码、汇总数值与阈值 |
 | [scripts/](scripts/) | 下载、数据准备、评测与白名单源码打包 |
 | [tests/](tests/) | 离线单元、契约与存储回归 |
 | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) | 五分钟技术导读、代码入口与追问线索 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 开发与贡献约定 |
+
+历史逐题记录未随仓库发布；[汇总数值](eval/PUBLIC_RESULTS.json)与[公开范围](PUBLICATION.md)说明可审阅范围。

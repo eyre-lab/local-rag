@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceable-local-rag"
+version = "0.4.0"
+description = "Local technical-document RAG with Qdrant, source provenance and reproducible evaluation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "langgraph>=1.2,<2", "numpy>=2.1,<3", "pydantic>=2.10,<3",
+  "PyMuPDF==1.26.7", "qdrant-client>=1.20,<2", "fastapi>=0.165,<1",
+  "uvicorn>=0.55,<1", "httpx>=0.28,<1", "pydantic-settings>=2.10,<3"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "build>=1,<2"]
+pdf-examples = ["reportlab>=4.4,<5"]
+
+[project.scripts]
+local-rag = "app.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "evaluation*"]
+
+[tool.setuptools.package-data]
+app = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+

@@ -1,0 +1,21 @@
+{
+  "base_url": "http://127.0.0.1:11434",
+  "chat_model": "qwen2.5:7b-instruct-q4_K_M",
+  "embedding_model": "bge-m3:567m-fp16",
+  "num_ctx": 8192,
+  "num_predict": 900,
+  "temperature": 0,
+  "seed": 42,
+  "top_k": 5,
+  "candidate_k": 12,
+  "max_llm_calls": 7,
+  "request_timeout": 180,
+  "total_timeout": 300,
+  "evidence_char_budget": 4800,
+  "max_rewrites": 1,
+  "vector_backend": "qdrant",
+  "qdrant_path": "data/qdrant",
+  "qdrant_url": null,
+  "retrieval_mode": "hybrid",
+  "embedding_cache_path": "data/embedding_cache.sqlite3"
+}

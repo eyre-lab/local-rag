@@ -1,0 +1,110 @@
+{
+  "publication_date": "2026-12-08",
+  "scope": "Public source edition with privacy, documentation, and packaging edits.",
+  "evaluation_notice": "Historical numeric summaries are retained without per-question questions, answers, evidence quotations, request traces, or real-data snapshots. No model evaluation was rerun for this publication. Reproduction scripts obtain or generate data locally.",
+  "measurement_check": "All JSON numeric, boolean, and null values and collection lengths unchanged in each redacted evaluation record.",
+  "redacted_files": [],
+  "additional_publication_changes": [
+    {
+      "change": "Rebuilt two English authored demonstration PDFs with unembedded Base14 Helvetica fonts; these are new demo inputs, not inputs behind historical model scores.",
+      "files": [
+        {
+          "file": "examples/pdf/asterqueue-v1.pdf",
+          "original_sha256": "381b21d7a71677745fbd510c6e9f4367b72ee58f1f80e418e71d4db501273c82",
+          "public_sha256": "0aef5474967ec195c5288dc5a7f47982376b0c60fc785aed42aec22beed747dd"
+        },
+        {
+          "file": "examples/pdf/asterqueue-v2.pdf",
+          "original_sha256": "201d9db0340c35506a04b3a53f3bf330642bbb733008c0e71f22f7a9371a41f8",
+          "public_sha256": "d5f9c83bc19e6ac2cc4e295e8f4a3f723ca83391e075b74c18a3a5636d69d57d"
+        }
+      ]
+    },
+    {
+      "change": "Updated example generator and demo HTTP verifier for the revised public PDFs; added three offline PDF/launch regression checks. All 14 pages rendered and visually inspected."
+    }
+  ],
+  "publication_scope": "source, project-authored synthetic demos, and aggregate numeric results only",
+  "omitted_candidate_files": [
+    {
+      "path": "eval/release/actual-summary.json",
+      "sha256": "b29f8547ab4ba513b05e4a911a50fe3a8d31f36c4e1ede8dbf299399009576d6"
+    },
+    {
+      "path": "eval/release/corpus-profile.json",
+      "sha256": "e08a0dea2a8c4ac9a6bfdaefac47224a68edcbdac2125a34fef8fa688a413445"
+    },
+    {
+      "path": "eval/release/data-profile.json",
+      "sha256": "71e75865df611e9267f4d0d45bbd819b606dcdda532a0fd0e218a920928db0ca"
+    },
+    {
+      "path": "eval/release/dataset.json",
+      "sha256": "069de76c3cd7aa367069c26e0efb51a34f4f46718d9d5c20fbf4216fd9033292"
+    },
+    {
+      "path": "eval/release/document-run-integrity.json",
+      "sha256": "ee9ca79f48da99fcd2ddd963e7e610759253a393687257237a7d26c2aa34dd76"
+    },
+    {
+      "path": "eval/release/global-run-integrity.json",
+      "sha256": "52242eed322a4557a1c4f602678f6512099c5a08c2fd382d8ea8ff8b5dde087a"
+    },
+    {
+      "path": "eval/release/global-test.dataset.json",
+      "sha256": "011077794e2a3664dcfec9ed6c2f7ec43d1f47e5a6bd958e56a73bac6be68e88"
+    },
+    {
+      "path": "eval/release/gold-index-audit.json",
+      "sha256": "bd21ad026a4af99478aeba40c37d6fe183419d53b6682d9729bb80882c64d44a"
+    },
+    {
+      "path": "eval/release/operations.json",
+      "sha256": "8e3111fcad154c7b7adc8d08acee65abbac7bb00137aba4b79712e6298cf8070"
+    },
+    {
+      "path": "eval/release/source-downloads.json",
+      "sha256": "5be7a4a8168e253b5a3a3e8cee62bb31ca87579ad1e43dff6d3134d51b2b9f27"
+    },
+    {
+      "path": "eval/release/source-followup-postfix.json",
+      "sha256": "f7df3e3251294c424dc9f7f0db0d3fbb0e3555f76dc177465528783f7fe38a6c"
+    },
+    {
+      "path": "eval/v2/dataset.json",
+      "sha256": "e6672473233d784aaef30640d5a77aa620de202111acee63771fb4e327f62889"
+    },
+    {
+      "path": "eval/v2/verification/desktop-account-check.json",
+      "sha256": "506fb6e1b07fdde7566e73babe288f1d686aedeaabd42a1e01049eb5d9691449"
+    },
+    {
+      "path": "eval/v2/verification/fixed-branches.json",
+      "sha256": "0c299b80d4666ea5e51ead32a153c9e8b7a26a2d07155774c48f098c71d41521"
+    },
+    {
+      "path": "eval/v2/verification/gates.json",
+      "sha256": "0912d53c24e316e64f5412909f732429d17cd2a94771218f5a65010a5b1a5911"
+    },
+    {
+      "path": "eval/v2/verification/gpu.json",
+      "sha256": "5f57f03ce5568d4cc73e35052ca3c8e31c918bc54f0d9057b6ac65f65bc725fa"
+    },
+    {
+      "path": "eval/v2/verification/http.json",
+      "sha256": "d7ffb9db7858951ebe250014ae32e47a071d8c3c761518b79893d5d32e2fa72a"
+    },
+    {
+      "path": "eval/v2/verification/models.json",
+      "sha256": "bd741edfe26def7756290d469afc71231bef49bff3c993d7c44001a109da281d"
+    },
+    {
+      "path": "eval/v2/verification/relocated-tests.txt",
+      "sha256": "17b4a54b866bbcbb49cfa76bb6093df96710e68e2d45d35a6bd3e4e765b925dd"
+    },
+    {
+      "path": "eval/v2/verification/tests.txt",
+      "sha256": "98ebc83b27857d2c00cdafa6477d81f35d072c0933760cf39a638822a5d2f23b"
+    }
+  ]
+}
